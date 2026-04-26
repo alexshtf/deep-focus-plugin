@@ -1,0 +1,7 @@
+interface:
+  display_name: "Deep Focus"
+  short_description: "Explicit-only deep reasoning for narrow high-stakes problems."
+  default_prompt: "$deep-focus Solve the following focused problem carefully: "
+
+policy:
+  allow_implicit_invocation: false

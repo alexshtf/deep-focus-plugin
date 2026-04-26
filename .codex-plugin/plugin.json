@@ -1,0 +1,32 @@
+{
+  "name": "deep-focus-plugin",
+  "version": "0.1.0",
+  "description": "Explicit-only Deep Focus skill for narrow, high-stakes reasoning, plus companion local subagent profiles.",
+  "author": {
+    "name": "Alex Shtoff"
+  },
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "skills",
+    "reasoning",
+    "verification",
+    "subagents"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Deep Focus",
+    "shortDescription": "Explicit-only deep reasoning for narrow high-stakes tasks",
+    "longDescription": "Deep Focus provides an explicit-only workflow for correctness-critical proofs, derivations, algorithm design, and tightly scoped code fixes. It is intended for deliberate use, not broad codebase exploration.",
+    "developerName": "Alex Shtoff",
+    "category": "Research",
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ],
+    "defaultPrompt": [
+      "$deep-focus Solve this focused problem carefully."
+    ],
+    "brandColor": "#334155"
+  }
+}
