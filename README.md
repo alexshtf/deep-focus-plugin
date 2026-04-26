@@ -7,15 +7,34 @@ This package bundles:
 - `agents/deep-critic.toml`: critic subagent profile.
 - `agents/deep-verifier.toml`: verifier subagent profile.
 
-## Install the plugin
+## Install the skill
 
-Do not install this by copying `skills/deep-focus` into `~/.agents/skills`.
-That is a legacy skill copy, not a Codex plugin install, and it will not create
-Codex's plugin lock/cache entries.
+Do not install this by copying `skills/deep-focus` into a skills directory.
+Use the Skills CLI so Codex receives a valid installed skill.
 
-Codex plugin discovery is marketplace-based. The plugin itself lives in a
-folder with a `.codex-plugin/plugin.json`, and Codex discovers it through a
-`marketplace.json` file.
+From this repository:
+
+```bash
+npx skills add . -g -a codex -s deep-focus --copy -y --full-depth
+```
+
+Then restart Codex or start a new session so the active skill list is rebuilt.
+
+You can verify the install with:
+
+```bash
+npx skills list -g -a codex --json
+```
+
+`deep-focus` should appear with a global path.
+
+## Optional local plugin registration
+
+Codex plugin discovery is marketplace-based. The plugin itself lives in a folder
+with a `.codex-plugin/plugin.json`, and Codex discovers it through a
+`marketplace.json` file. This is useful if you want the package to appear as a
+local plugin, but it is separate from registering the skill through the Skills
+CLI.
 
 Install it as a local Codex plugin by symlinking or copying this directory into
 `~/plugins`:
@@ -57,9 +76,8 @@ If `~/.agents/plugins/marketplace.json` does not exist, create it with:
 and place the entry inside the `plugins` array.
 
 Restart Codex, open the plugin/settings UI, and install **Deep Focus** from the
-local marketplace. After installing, start a new session so the skill list is
-rebuilt. Codex owns its generated lock/cache files; users should not edit
-`skills.lock`, `plugin.lock.json`, or any generated cache by hand.
+local marketplace. Codex owns its generated lock/cache files; users should not
+edit `skills.lock`, `plugin.lock.json`, or any generated cache by hand.
 
 ## Install companion subagents
 
@@ -78,7 +96,7 @@ Then restart Codex or start a new session before using the custom agent types.
 
 From this directory, `scripts/install.sh` copies the plugin to
 `~/plugins/deep-focus-plugin`, updates `~/.agents/plugins/marketplace.json`, and
-copies the companion custom-agent profiles to `~/.codex/agents`.
+copies the companion custom-agent profiles to `~/.codex/agents`. It also runs
+the Skills CLI command above to install `deep-focus` for Codex.
 
-It still does not edit Codex's generated lock/cache files. Install the plugin
-from the Codex UI after running it.
+It does not edit Codex's generated lock/cache files by hand.

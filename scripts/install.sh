@@ -10,6 +10,8 @@ mkdir -p "$HOME/plugins"
 mkdir -p "$HOME/.agents/plugins"
 mkdir -p "$HOME/.codex/agents"
 
+npx skills add "$ROOT" -g -a codex -s deep-focus --copy -y --full-depth
+
 if [[ "$ROOT" != "$PLUGIN_DIR" ]]; then
   mkdir -p "$PLUGIN_DIR/.codex-plugin" "$PLUGIN_DIR/skills" "$PLUGIN_DIR/agents"
   cp -R "$ROOT/.codex-plugin/." "$PLUGIN_DIR/.codex-plugin/"
@@ -61,5 +63,6 @@ PY
 
 echo "Registered local plugin in $MARKETPLACE"
 echo "Plugin directory: $PLUGIN_DIR"
+echo "Installed deep-focus skill for Codex with the Skills CLI"
 echo "Installed deep-* custom agents to $HOME/.codex/agents"
-echo "Next: restart Codex, install Deep Focus from the plugin UI, then start a new session."
+echo "Next: restart Codex or start a new session so the skill list is rebuilt."
