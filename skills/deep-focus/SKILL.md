@@ -1,6 +1,12 @@
 ---
 name: deep-focus
-description: Explicit-only high-quality deliberation protocol for narrow, high-stakes tasks: mathematical proofs, derivations, focused module simplification, local algorithm design, vectorization, or correctness-critical bug fixes. Use only when the user explicitly invokes $deep-focus or says "use Deep Focus". Do not use for broad codebase exploration, multi-module rewrites, feature builds, dependency upgrades, large migrations, or open-ended research.
+description: >-
+  Explicit-only high-quality deliberation protocol for narrow, high-stakes
+  tasks: mathematical proofs, derivations, focused module simplification, local
+  algorithm design, vectorization, or correctness-critical bug fixes. Use only
+  when the user explicitly invokes $deep-focus or says "use Deep Focus". Do not
+  use for broad codebase exploration, multi-module rewrites, feature builds,
+  dependency upgrades, large migrations, or open-ended research.
 ---
 
 # Deep Focus
